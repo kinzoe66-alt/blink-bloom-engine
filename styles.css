@@ -3,143 +3,114 @@
 }
 
 :root {
-  --bg-base: #0b0d10;
-  --bg-panel: #13161b;
-  --bg-panel-soft: #161a20;
+  --bg: #0e1116;
+  --panel: #161b22;
+  --panel-soft: #1f2430;
+  --border: #2d333b;
 
-  --border-neutral: #262b33;
+  --text-main: #e6edf3;
+  --text-muted: #8b949e;
 
-  --text-primary: #e6e8eb;
-  --text-secondary: #9aa1ab;
-  --text-muted: #6b7280;
-
-  /* Semantic color hierarchy */
-  --blue-info: #3b82f6;
-  --green-ready: #22c55e;
-  --orange-warn: #f59e0b;
-  --red-risk: #ef4444;
+  --blue: #3b82f6;
+  --green: #22c55e;
+  --orange: #f59e0b;
+  --red: #ef4444;
 }
 
 body {
   margin: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg-base);
-  color: var(--text-primary);
+  background: var(--bg);
+  color: var(--text-main);
 }
 
 #app {
-  max-width: 1100px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 24px;
 }
 
 h1 {
   margin: 0 0 8px 0;
-  font-size: 28px;
+  font-size: 26px;
 }
 
 .subhead {
-  margin: 0 0 18px 0;
-  color: var(--text-secondary);
+  margin: 0 0 20px 0;
+  color: var(--text-muted);
   line-height: 1.4;
 }
 
 .panel {
-  background: var(--bg-panel);
-  border: 1px solid var(--border-neutral);
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 16px;
   margin-bottom: 16px;
-  transition: border-color 0.2s ease;
 }
 
-.panel.status-idle { border-color: var(--border-neutral); }
-.panel.status-running { border-color: var(--blue-info); }
-.panel.status-complete { border-color: var(--green-ready); }
-.panel.status-error { border-color: var(--red-risk); }
-
-.panel.interpretation {
-  background: linear-gradient(180deg, #13161b, #101318);
+.panel.soft {
+  background: var(--panel-soft);
 }
 
-.status {
+.section-title {
   font-weight: 700;
-  margin-bottom: 10px;
-  letter-spacing: 0.04em;
+  margin-bottom: 12px;
 }
-
-.status.idle { color: var(--text-secondary); }
-.status.running { color: var(--blue-info); }
-.status.complete { color: var(--green-ready); }
-.status.error { color: var(--red-risk); }
 
 .inputs {
   display: grid;
   gap: 10px;
 }
 
-.signal-row {
-  display: grid;
-  grid-template-columns: 220px 1fr auto;
+.row {
+  display: flex;
   gap: 10px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 label {
-  color: var(--text-secondary);
+  font-size: 13px;
+  color: var(--text-muted);
   font-weight: 600;
 }
 
 input[type="number"],
 textarea {
+  width: 100%;
   padding: 8px 10px;
   border-radius: 6px;
-  border: 1px solid var(--border-neutral);
-  background: var(--bg-base);
-  color: var(--text-primary);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-main);
   font-size: 14px;
 }
 
 textarea {
   resize: vertical;
-  min-height: 80px;
+  min-height: 70px;
 }
 
 button {
   padding: 10px 14px;
   border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel-soft);
+  color: var(--text-main);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid var(--border-neutral);
-  background: var(--bg-panel-soft);
-  color: var(--text-primary);
 }
 
 button.primary {
-  border-color: var(--blue-info);
-  color: var(--blue-info);
-}
-
-button.secondary {
-  color: var(--text-secondary);
-}
-
-button.danger {
-  border-color: var(--red-risk);
-  color: var(--red-risk);
+  border-color: var(--blue);
+  color: var(--blue);
 }
 
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-.row {
-  display: flex;
-  gap: 12px;
-  margin-top: 12px;
-  flex-wrap: wrap;
 }
 
 .kv {
@@ -149,28 +120,26 @@ button:disabled {
 }
 
 .k {
-  color: var(--text-secondary);
+  color: var(--text-muted);
   font-weight: 600;
 }
 
-.v.low { color: var(--green-ready); }
-.v.medium { color: var(--orange-warn); }
-.v.high { color: var(--red-risk); }
-.v.ready { color: var(--green-ready); }
-.v.not-ready { color: var(--red-risk); }
+.v.low { color: var(--green); }
+.v.medium { color: var(--orange); }
+.v.high { color: var(--red); }
+.v.ready { color: var(--green); }
+.v.not-ready { color: var(--red); }
 
-.list {
-  display: grid;
-  gap: 10px;
+.flag {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  margin-right: 6px;
+  margin-top: 4px;
 }
 
-.run {
-  border: 1px solid var(--border-neutral);
-  border-radius: 6px;
-  padding: 10px;
-  background: var(--bg-panel-soft);
-}
-
-.run-title {
-  font-weight: 700;
-}
+.flag.blue { border-color: var(--blue); color: var(--blue); }
+.flag.orange { border-color: var(--orange); color: var(--orange); }
+.flag.red { border-color: var(--red); color: var(--red); }
